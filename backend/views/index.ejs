@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekday Warrior</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<!-- Main Page of Website-->
+<body>
+    <!-- Top-left sign in / sign up buttons-->
+    <div class="top-nav">
+        <a href="/signin">Login</a>
+        <a href="/signup">Sign Up</a>
+    </div>
+    <!-- Updated head title of page that will have different message on weekend or weekday -->
+    <h1>Hey, it's <%= dayType %>, <%= advice %>!</h1>
+
+    <!-- Class for main box that contains the title box, text box, and submit button-->
+    <div class="form-container">
+        <form action="/submit" method="POST">
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" placeholder="Enter post title" required>
+
+            <label for="text">Body:</label>
+            <textarea id="body" name = "body" placeholder="Enter your thoughts" required></textarea>
+
+            <input type="hidden" name="user_id" value="<%= user %>">
+            <input type="hidden" name="creator_name" value="<%= creator_name %>">
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Class for the box that will appear after hitting the submit button in previous box -->
+    <!-- Also houses the delete button for the box -->
+    <% blogs.forEach(function(blog){ %>
+    <div class="submission-container">
+        <h2><%= blog.title %></h2>
+        <p><strong>By:</strong> <%= blog.creator_name %></p>
+        <p><%= blog.body %></p>
+        <p class="timestamp"><%= new Date(blog.date_created).toLocaleString() %></p>
+
+        <% if (user && blog.creator_user_id === user) { %>
+            <!-- Edit button -->
+            <a href="/edit/<%= blog.blog_id %>?user=<%= user %>">Edit</a>
+
+            <!-- Delete button -->
+            <form action="/delete/<%= blog.blog_id %>" method="POST" style="display:inline;">
+                <input type="hidden" name="user_id" value="<%= user %>">
+                <button type="submit">Delete</button>
+            </form>
+        <% } %>
+    </div>
+    <% }) %>
+</body>
+</html>
